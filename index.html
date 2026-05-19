@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個人飲食店のための集客・繁盛店講座 — 個別相談のご案内</title>
+<meta name="description" content="繁盛店戦略のプロ × AI活用のプロが伴走する6ヶ月の実装型講座。まずは個別相談で、あなたのお店の課題を一緒に整理しませんか。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────────────── */
+:root{
+  --bg:#F7EFEA;
+  --bg-alt:#EFE4DC;
+  --paper:#FBF6F2;
+  --ink:#1F1A1F;
+  --ink-mute:#807178;
+  --accent:#B8736B;
+  --accent-deep:#8E544D;
+  --olive:#5C6B4D;
+  --olive-deep:#404C36;
+  --line:#E5D7D0;
+  --line-strong:#C9B8AE;
+
+  --font-jp-serif:"Shippori Mincho","BIZ UDPMincho","游明朝","YuMincho","Hiragino Mincho ProN",serif;
+  --font-jp-sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --font-en-serif:"EB Garamond","Cormorant Garamond","Playfair Display",Georgia,serif;
+  --font-en-sans:"Inter","Karla",-apple-system,BlinkMacSystemFont,sans-serif;
+
+  --space-2xs:4px; --space-xs:8px; --space-sm:12px; --space-md:20px;
+  --space-lg:32px; --space-xl:48px; --space-2xl:72px; --space-3xl:96px;
+  --radius-soft:4px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur-fast:.4s; --dur-base:.7s; --dur-slow:1s;
+  --max:1240px; --read:680px;
+}
+
+/* ─── RESET ──────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-jp-sans);
+  font-size:16px;
+  line-height:1.85;
+  letter-spacing:.04em;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+strong{font-weight:600}
+
+/* ─── UTILITIES ──────────────────────────────────────────────────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--space-md)}
+.wrap--read{max-width:var(--read);margin:0 auto;padding:0 var(--space-md)}
+.label{
+  font-family:var(--font-en-sans);
+  font-size:11px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--olive);
+  font-weight:600;
+}
+.hl-accent{color:var(--accent);font-weight:600}
+.hl-olive{color:var(--olive);font-weight:600}
+
+/* ─── ANIM ───────────────────────────────────────────────────────── */
+@media(prefers-reduced-motion:no-preference){
+  .fade{
+    opacity:0;transform:translateY(16px);
+    transition:opacity var(--dur-base) var(--ease),transform var(--dur-base) var(--ease);
+  }
+  .fade.in{opacity:1;transform:none}
+  .split .line{
+    display:block;
+    opacity:0;transform:translateY(14px);
+    transition:opacity var(--dur-base) var(--ease),transform var(--dur-base) var(--ease);
+  }
+  .split.in .line{opacity:1;transform:none}
+  .img-rise{
+    opacity:0;transform:scale(1.04);
+    transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease);
+  }
+  .img-rise.in{opacity:1;transform:scale(1)}
+}
+
+/* ─── NAV ────────────────────────────────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg);
+  border-bottom:.5px solid var(--line);
+  padding:var(--space-sm) 0;
+}
+.nav__inner{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:var(--max);margin:0 auto;padding:0 var(--space-md);
+}
+.nav__name{
+  font-family:var(--font-jp-serif);
+  font-size:14px;font-weight:600;letter-spacing:.06em;
+}
+.nav__cta{
+  display:inline-flex;align-items:center;gap:var(--space-xs);
+  font-size:13px;font-weight:600;letter-spacing:.04em;
+  color:var(--accent-deep);
+  border:.5px solid var(--accent);
+  padding:6px 18px;border-radius:var(--radius-soft);
+  transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
+}
+.nav__cta:hover{background:var(--accent);color:#fff}
+
+/* ─── HERO ───────────────────────────────────────────────────────── */
+.hero{padding:var(--space-3xl) 0 var(--space-2xl)}
+.hero__inner{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:var(--space-xl);
+  align-items:start;
+}
+.hero__eyebrow{margin-bottom:var(--space-md)}
+.hero__quote{
+  font-family:var(--font-jp-serif);
+  font-size:clamp(28px,4.5vw,56px);
+  font-weight:700;
+  line-height:1.3;
+  letter-spacing:-.01em;
+  margin-bottom:var(--space-md);
+  color:var(--accent-deep);
+}
+.hero__tagline{
+  font-family:var(--font-jp-serif);
+  font-size:clamp(16px,2.2vw,24px);
+  font-weight:500;
+  color:var(--ink);
+  line-height:1.6;
+  margin-bottom:var(--space-sm);
+}
+.hero__course-name{
+  font-size:13px;
+  color:var(--ink-mute);
+  letter-spacing:.08em;
+  margin-bottom:var(--space-lg);
+  border-left:2px solid var(--line-strong);
+  padding-left:var(--space-sm);
+}
+.hero__lead{
+  font-size:15px;
+  line-height:2;
+  color:var(--ink);
+  margin-bottom:var(--space-xl);
+}
+.hero__ctas{display:flex;flex-direction:column;gap:var(--space-sm);align-items:flex-start}
+
+/* Buttons */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--accent);color:#fff;
+  font-size:15px;font-weight:600;letter-spacing:.04em;
+  padding:14px 28px;border-radius:var(--radius-soft);
+  transition:background var(--dur-fast) var(--ease);
+}
+.btn-primary:hover{background:var(--accent-deep)}
+.btn-primary .arr{
+  font-family:var(--font-en-serif);font-size:18px;
+  transition:transform var(--dur-fast) var(--ease);
+  display:inline-block;
+}
+.btn-primary:hover .arr{transform:translateX(4px)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:500;
+  color:var(--olive-deep);
+  border:.5px solid var(--olive);
+  padding:11px 22px;border-radius:var(--radius-soft);
+  transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
+}
+.btn-secondary:hover{background:var(--olive);color:#fff}
+
+/* Hero visual */
+.hero__visual-main{
+  width:100%;aspect-ratio:4/3;
+  background:var(--bg-alt);
+  position:relative;
+  overflow:hidden;
+}
+.hero__visual-caption{
+  position:absolute;bottom:var(--space-md);left:var(--space-md);
+  font-family:var(--font-en-sans);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-mute);
+}
+.hero__visual-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xs);
+  margin-top:var(--space-xs);
+}
+.hero__visual-thumb{
+  aspect-ratio:1/1;background:var(--paper);
+  overflow:hidden;
+}
+
+/* ─── DATA BAND ──────────────────────────────────────────────────── */
+.data-band{
+  background:var(--ink);color:#fff;
+  padding:var(--space-lg) 0;
+}
+.data-band__inner{
+  display:flex;justify-content:space-around;align-items:center;
+  flex-wrap:wrap;gap:var(--space-lg);
+  max-width:var(--max);margin:0 auto;padding:0 var(--space-md);
+}
+.data-stat{text-align:center}
+.data-stat__num{
+  font-family:var(--font-en-serif);
+  font-size:clamp(32px,5vw,52px);
+  font-weight:400;font-style:italic;
+  color:var(--accent);
+  line-height:1;display:block;
+}
+.data-stat__lbl{
+  font-family:var(--font-jp-sans);
+  font-size:12px;color:rgba(255,255,255,.55);
+  margin-top:var(--space-xs);letter-spacing:.06em;
+}
+
+/* ─── SECTION BASE ───────────────────────────────────────────────── */
+.sec{padding:var(--space-3xl) 0}
+.sec--alt{background:var(--bg-alt)}
+.sec--paper{background:var(--paper)}
+.sec__head{margin-bottom:var(--space-2xl)}
+.sec__no{
+  font-family:var(--font-en-serif);
+  font-style:italic;font-size:13px;
+  color:var(--ink-mute);display:block;
+  margin-bottom:var(--space-sm);
+}
+.sec__title{
+  font-family:var(--font-jp-serif);
+  font-size:clamp(22px,3.5vw,40px);
+  font-weight:600;line-height:1.4;letter-spacing:-.01em;
+}
+.sec__sub{
+  font-size:15px;color:var(--ink-mute);
+  margin-top:var(--space-sm);line-height:1.85;
+}
+
+/* ─── PAIN POINTS ────────────────────────────────────────────────── */
+.pain__lead{
+  font-size:16px;line-height:2.1;
+  margin-bottom:var(--space-xl);max-width:600px;
+}
+.pain__quote{
+  font-family:var(--font-jp-serif);
+  font-size:clamp(20px,3vw,30px);font-weight:600;
+  color:var(--accent-deep);
+  border-left:2px solid var(--accent);
+  padding-left:var(--space-lg);
+  margin-bottom:var(--space-xl);
+}
+.pain__list{
+  list-style:none;
+  display:flex;flex-direction:column;gap:var(--space-md);
+  margin-bottom:var(--space-xl);max-width:600px;
+}
+.pain__list li{
+  display:flex;align-items:flex-start;gap:var(--space-sm);
+  font-size:16px;line-height:1.75;
+}
+.pain__list li::before{
+  content:"—";
+  color:var(--accent);
+  font-family:var(--font-en-serif);
+  flex-shrink:0;margin-top:3px;
+}
+.pain__close{
+  font-size:16px;line-height:2;
+  border-top:.5px solid var(--line);
+  padding-top:var(--space-xl);
+  max-width:600px;
+}
+
+/* ─── SOLUTION ───────────────────────────────────────────────────── */
+.solution__lead{
+  font-family:var(--font-jp-serif);
+  font-size:clamp(17px,2.5vw,26px);font-weight:600;
+  line-height:1.65;margin-bottom:var(--space-xl);max-width:700px;
+}
+.solution__body{
+  font-size:16px;line-height:2.1;
+  max-width:620px;margin-bottom:var(--space-xl);
+}
+.solution__close{
+  font-size:15px;color:var(--ink-mute);
+  max-width:600px;line-height:1.9;
+}
+
+/* ─── OUTCOMES ───────────────────────────────────────────────────── */
+.outcomes__grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:var(--space-xl) var(--space-lg);
+}
+.outcome__no{
+  font-family:var(--font-en-serif);
+  font-size:clamp(44px,7vw,72px);
+  font-weight:400;font-style:italic;
+  color:var(--line-strong);line-height:1;
+  margin-bottom:var(--space-sm);
+}
+.outcome__title{
+  font-family:var(--font-jp-serif);
+  font-size:18px;font-weight:600;
+  margin-bottom:var(--space-sm);line-height:1.5;
+}
+.outcome__body{
+  font-size:14px;color:var(--ink-mute);line-height:1.85;
+}
+
+/* ─── INSTRUCTOR SPLIT ───────────────────────────────────────────── */
+.instr-wrap{max-width:var(--max);margin:0 auto}
+.instr-split{
+  display:grid;
+  grid-template-columns:1fr 64px 1fr;
+}
+.instr-col{padding:var(--space-2xl) var(--space-xl)}
+.instr-col--yoko{background:var(--paper)}
+.instr-col--miki{background:var(--paper)}
+
+.instr-divider{
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.instr-divider::before{
+  content:'';position:absolute;top:0;bottom:0;left:50%;
+  width:.5px;background:var(--line-strong);
+}
+.instr-divider__sym{
+  font-family:var(--font-en-serif);
+  font-size:28px;font-weight:400;font-style:italic;
+  color:var(--ink-mute);
+  background:var(--bg-alt);
+  padding:var(--space-sm) var(--space-xs);
+  position:relative;z-index:1;
+}
+
+.instr-col__tag{
+  font-family:var(--font-en-sans);
+  font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;
+  margin-bottom:var(--space-md);
+}
+.instr-col--yoko .instr-col__tag{color:var(--accent)}
+.instr-col--miki .instr-col__tag{color:var(--olive)}
+
+.instr-col__avatar{
+  width:140px;height:140px;border-radius:50%;
+  overflow:hidden;
+  margin-bottom:var(--space-md);
+}
+.instr-col__avatar img{
+  width:100%;height:100%;object-fit:cover;object-position:center 28%;
+}
+
+.instr-col__name{
+  font-family:var(--font-jp-serif);
+  font-size:clamp(18px,2.2vw,26px);font-weight:600;
+  margin-bottom:var(--space-xs);
+}
+.instr-col__sub{
+  font-size:13px;color:var(--ink-mute);
+  margin-bottom:var(--space-md);
+  padding-bottom:var(--space-md);
+  border-bottom:.5px solid var(--line);
+}
+.instr-col__catch{
+  font-family:var(--font-jp-serif);
+  font-size:14px;font-weight:600;line-height:1.65;
+  margin-bottom:var(--space-md);
+}
+.instr-col--yoko .instr-col__catch{color:var(--accent-deep)}
+.instr-col--miki .instr-col__catch{color:var(--olive-deep)}
+
+.instr-col__list{list-style:none;display:flex;flex-direction:column;gap:var(--space-sm)}
+.instr-col__list li{
+  display:flex;gap:var(--space-sm);
+  font-size:14px;line-height:1.75;
+}
+.instr-col__list li::before{
+  content:"·";
+  font-family:var(--font-en-serif);font-size:18px;
+  flex-shrink:0;line-height:1.3;
+}
+.instr-col--yoko .instr-col__list li::before{color:var(--accent)}
+.instr-col--miki .instr-col__list li::before{color:var(--olive)}
+
+/* ─── INSIDE THE COURSE ──────────────────────────────────────────── */
+.inside__grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:var(--space-xl);
+}
+.inside__block-title{
+  font-family:var(--font-jp-serif);
+  font-size:18px;font-weight:600;
+  padding-bottom:var(--space-sm);
+  border-bottom:.5px solid var(--line);
+  margin-bottom:var(--space-md);
+}
+.inside__block-body{font-size:15px;line-height:1.9}
+
+/* ─── CURRICULUM ─────────────────────────────────────────────────── */
+.curriculum__phase{margin-bottom:var(--space-3xl)}
+.curriculum__phase:last-child{margin-bottom:0}
+.curriculum__phase-head{
+  display:flex;align-items:baseline;gap:var(--space-md);
+  margin-bottom:var(--space-xl);
+  padding-bottom:var(--space-md);
+  border-bottom:.5px solid var(--line-strong);
+}
+.curriculum__phase-num{
+  font-family:var(--font-en-serif);
+  font-size:clamp(36px,5vw,52px);
+  font-weight:400;font-style:italic;
+  color:var(--line-strong);line-height:1;
+}
+.curriculum__phase-title{
+  font-family:var(--font-jp-serif);
+  font-size:clamp(16px,2.2vw,20px);font-weight:600;
+}
+.curriculum__months{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:var(--space-lg) var(--space-md);
+  margin-bottom:var(--space-xl);
+}
+.curriculum__month-no{
+  font-family:var(--font-en-serif);
+  font-size:12px;font-style:italic;
+  color:var(--ink-mute);margin-bottom:var(--space-xs);
+}
+.curriculum__month-title{
+  font-family:var(--font-jp-serif);
+  font-size:14px;font-weight:600;
+  color:var(--olive-deep);margin-bottom:var(--space-xs);
+}
+.curriculum__month-body{font-size:13px;color:var(--ink-mute);line-height:1.75}
+.curriculum__study{
+  background:var(--paper);
+  border-left:2px solid var(--olive);
+  padding:var(--space-md) var(--space-lg);
+}
+.curriculum__study-lbl{
+  font-family:var(--font-en-sans);font-size:10px;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--olive);font-weight:600;
+  margin-bottom:var(--space-sm);
+}
+.curriculum__study-list{
+  list-style:none;display:flex;flex-direction:column;gap:var(--space-xs);
+}
+.curriculum__study-list li{
+  font-size:14px;line-height:1.75;
+  display:flex;gap:var(--space-sm);
+}
+.curriculum__study-list li::before{
+  content:"·";color:var(--olive);font-size:16px;flex-shrink:0;
+}
+.curriculum__note{
+  margin-top:var(--space-md);
+  font-size:13px;color:var(--ink-mute);line-height:1.8;
+}
+
+/* ─── SERVICE TABLE ──────────────────────────────────────────────── */
+.service-table{width:100%;border-collapse:collapse}
+.service-table th,.service-table td{
+  padding:var(--space-md);
+  text-align:left;
+  border-bottom:.5px solid var(--line);
+  font-size:15px;
+  vertical-align:top;
+}
+.service-table th{
+  font-family:var(--font-jp-serif);font-weight:600;
+  width:220px;
+}
+.service-table td{line-height:1.8}
+.service-note{
+  margin-top:var(--space-lg);font-size:14px;
+  color:var(--ink-mute);line-height:1.85;
+}
+
+/* ─── WHO IS IT FOR ──────────────────────────────────────────────── */
+.for-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl)}
+.for-block__title{
+  font-family:var(--font-jp-serif);
+  font-size:17px;font-weight:600;
+  padding-bottom:var(--space-sm);
+  border-bottom:.5px solid var(--line);
+  margin-bottom:var(--space-md);
+}
+.for-block--yes .for-block__title{color:var(--olive-deep)}
+.for-block--no .for-block__title{color:var(--ink-mute)}
+.for-block__list{list-style:none;display:flex;flex-direction:column;gap:var(--space-sm)}
+.for-block__list li{
+  display:flex;gap:var(--space-sm);
+  font-size:15px;line-height:1.75;
+}
+.for-block--yes .for-block__list li::before{
+  content:"→";font-family:var(--font-en-serif);color:var(--olive);flex-shrink:0;
+}
+.for-block--no .for-block__list li::before{
+  content:"—";font-family:var(--font-en-serif);color:var(--line-strong);flex-shrink:0;
+}
+.for-close{
+  margin-top:var(--space-xl);font-size:15px;line-height:2;
+  max-width:600px;
+}
+
+/* ─── INSTRUCTOR PROFILES ────────────────────────────────────────── */
+.profiles__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl)}
+.profile__header{
+  display:flex;align-items:center;gap:var(--space-md);
+  margin-bottom:var(--space-md);
+  padding-bottom:var(--space-md);
+  border-bottom:.5px solid var(--line);
+}
+.profile__avatar{
+  width:110px;height:110px;border-radius:50%;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.profile__avatar img{
+  width:100%;height:100%;object-fit:cover;object-position:center 28%;
+}
+.profile--miki .profile__avatar{border:.5px solid var(--line)}
+.profile__name{
+  font-family:var(--font-jp-serif);font-size:20px;font-weight:600;line-height:1.2;
+}
+.profile__title{font-size:13px;margin-top:4px}
+.profile--yoko .profile__title{color:var(--accent-deep)}
+.profile--miki .profile__title{color:var(--olive-deep)}
+.profile__body{font-size:15px;line-height:2}
+
+/* ─── FLOW ───────────────────────────────────────────────────────── */
+.flow{
+  display:flex;flex-direction:column;
+  max-width:600px;position:relative;
+}
+.flow::before{
+  content:'';position:absolute;
+  left:27px;top:0;bottom:0;
+  width:.5px;background:var(--line-strong);
+}
+.flow-step{display:flex;gap:var(--space-lg);padding:var(--space-lg) 0}
+.flow-step__num{
+  width:54px;height:54px;flex-shrink:0;
+  background:var(--bg);border:.5px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-en-serif);
+  font-size:17px;font-weight:400;font-style:italic;
+  color:var(--ink);position:relative;z-index:1;
+}
+.flow-step__title{
+  font-family:var(--font-jp-serif);
+  font-size:17px;font-weight:600;
+  margin-bottom:var(--space-xs);
+  padding-top:14px;
+}
+.flow-step__desc{font-size:14px;color:var(--ink-mute);line-height:1.8}
+
+/* ─── FAQ ────────────────────────────────────────────────────────── */
+.faq{display:flex;flex-direction:column;max-width:700px}
+.faq-item{border-top:.5px solid var(--line);padding:var(--space-lg) 0}
+.faq-item:last-child{border-bottom:.5px solid var(--line)}
+.faq-item__q{
+  font-family:var(--font-jp-serif);
+  font-size:16px;font-weight:600;
+  margin-bottom:var(--space-sm);
+}
+.faq-item__a{font-size:15px;color:var(--ink-mute);line-height:1.85}
+
+/* ─── CLOSING ────────────────────────────────────────────────────── */
+.closing{max-width:600px}
+.closing__body{font-size:16px;line-height:2.1}
+.closing__body p+p{margin-top:1.5em}
+
+/* ─── CTA DARK ───────────────────────────────────────────────────── */
+.cta-dark{
+  background:var(--ink);color:#fff;
+  padding:var(--space-3xl) 0;
+}
+.cta-dark__eyebrow{
+  font-family:var(--font-en-sans);font-size:10px;
+  letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(255,255,255,.4);
+  margin-bottom:var(--space-lg);display:block;
+}
+.cta-dark__title{
+  font-family:var(--font-jp-serif);
+  font-size:clamp(20px,3.5vw,36px);font-weight:600;
+  line-height:1.5;margin-bottom:var(--space-md);
+}
+.cta-dark__lead{
+  font-size:15px;color:rgba(255,255,255,.7);
+  line-height:1.95;margin-bottom:var(--space-xl);
+}
+.cta-dark__btn-wrap{margin-bottom:var(--space-xl)}
+.cta-dark__btn-wrap .btn-primary{font-size:16px;padding:16px 36px}
+.cta-dark__rule{
+  border:none;border-top:.5px solid rgba(255,255,255,.12);
+  margin:var(--space-xl) 0;
+}
+.cta-dark__sub-title{
+  font-family:var(--font-jp-serif);font-size:16px;font-weight:600;
+  color:rgba(255,255,255,.65);
+  margin-bottom:var(--space-sm);
+}
+.cta-dark__sub-body{
+  font-size:14px;color:rgba(255,255,255,.5);
+  line-height:1.9;margin-bottom:var(--space-md);
+}
+.btn-line{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:500;
+  color:rgba(255,255,255,.75);
+  border:.5px solid rgba(255,255,255,.35);
+  padding:12px 24px;border-radius:var(--radius-soft);
+  transition:border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease);
+}
+.btn-line:hover{border-color:rgba(255,255,255,.8);color:#fff}
+
+/* ─── FOOTER ─────────────────────────────────────────────────────── */
+.footer{
+  background:var(--ink);
+  border-top:.5px solid rgba(255,255,255,.08);
+  padding:var(--space-xl) 0;
+}
+.footer__inner{
+  max-width:var(--max);margin:0 auto;padding:0 var(--space-md);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:var(--space-md);
+}
+.footer__name{font-family:var(--font-jp-serif);font-size:13px;color:rgba(255,255,255,.4)}
+.footer__copy{font-size:12px;color:rgba(255,255,255,.25);letter-spacing:.06em}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+@media(max-width:960px){
+  .hero__inner{grid-template-columns:1fr}
+  .hero__visual{display:none}
+  .instr-split{grid-template-columns:1fr}
+  .instr-divider{display:none}
+  .instr-col--miki{border-top:.5px solid var(--line)}
+  .inside__grid{grid-template-columns:1fr 1fr}
+  .for-grid{grid-template-columns:1fr}
+  .profiles__grid{grid-template-columns:1fr}
+  .data-band__inner{justify-content:flex-start}
+}
+@media(max-width:640px){
+  .inside__grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .curriculum__months{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .sec{padding:var(--space-2xl) 0}
+  .hero{padding:var(--space-xl) 0}
+  .curriculum__months{grid-template-columns:1fr}
+  .flow::before{left:21px}
+  .flow-step__num{width:42px;height:42px;font-size:15px}
+  .flow-step{gap:var(--space-md)}
+  .instr-col{padding:var(--space-xl) var(--space-md)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV ─────────────────────────────────────────────────────────── -->
+<nav class="nav">
+  <div class="nav__inner">
+    <span class="nav__name">集客・繁盛店講座</span>
+    <a href="#cta" class="nav__cta">個別相談を予約する →</a>
+  </div>
+</nav>
+
+<!-- HERO ────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__inner">
+      <div class="hero__text">
+        <p class="label hero__eyebrow fade">個人飲食店のための 集客・繁盛店講座</p>
+        <h1 class="hero__quote split">
+          <span class="line">「頑張っているのに、</span>
+          <span class="line"> お客さんが来ない」</span>
+        </h1>
+        <p class="hero__tagline fade">
+          その悩み、繁盛店戦略 × AI で<br>
+          終わらせます。
+        </p>
+        <p class="hero__course-name fade">繁盛店戦略のプロ × AI活用のプロが伴走する 実装型講座</p>
+        <p class="hero__lead fade">
+          月2回の個別コンサルと月2回の勉強会で、<br>
+          集客と売上が回る仕組みを<strong>6ヶ月で一緒に作ります。</strong><br>
+          まずは個別相談で、あなたのお店の課題を<br>
+          一緒に整理しませんか。
+        </p>
+        <div class="hero__ctas fade">
+          <a href="#cta" class="btn-primary">
+            個別相談を予約する <span class="arr">→</span>
+          </a>
+          <a href="#line" class="btn-secondary">
+            LINEでプレゼントを受け取る
+          </a>
+        </div>
+      </div>
+      <div class="hero__visual img-rise">
+        <div class="hero__visual-main">
+          <img src="images/both.png" alt="小川陽子・伊東三紀" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;">
+          <span class="hero__visual-caption">STRATEGY × AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATA BAND ───────────────────────────────────────────────────── -->
+<div class="data-band">
+  <div class="data-band__inner">
+    <div class="data-stat fade">
+      <span class="data-stat__num">22</span>
+      <span class="data-stat__lbl">年の店舗経営実績</span>
+    </div>
+    <div class="data-stat fade" style="--delay:.06s">
+      <span class="data-stat__num">6</span>
+      <span class="data-stat__lbl">ヶ月の伴走プログラム</span>
+    </div>
+    <div class="data-stat fade" style="--delay:.12s">
+      <span class="data-stat__num">2</span>
+      <span class="data-stat__lbl">名の専門家が担当</span>
+    </div>
+    <div class="data-stat fade" style="--delay:.18s">
+      <span class="data-stat__num">4</span>
+      <span class="data-stat__lbl">回/月 コンサル＋勉強会</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN POINTS ─────────────────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap--read">
+    <div class="sec__head">
+      <span class="sec__no fade">01</span>
+      <h2 class="sec__title split">
+        <span class="line">こんな悩みは</span>
+        <span class="line">ありませんか？</span>
+      </h2>
+    </div>
+    <p class="pain__lead fade">
+      毎日、仕込みから閉店まで必死に働いている。<br>
+      料理の腕には自信がある。<br>
+      なのに、客足が伸びない。SNSもやってみたけど反応がない。
+    </p>
+    <blockquote class="pain__quote fade">
+      「このままで大丈夫だろうか…」
+    </blockquote>
+    <ul class="pain__list">
+      <li class="fade">集客のためにSNSを始めたけど、何を投稿すればいいかわからない</li>
+      <li class="fade">リール動画が大事と聞くけど、作り方がわからない</li>
+      <li class="fade">AIが話題だけど、自分の店でどう使えるのか見当もつかない</li>
+      <li class="fade">売上はあるのに、なぜか利益が残らない</li>
+      <li class="fade">値上げしたいけれど、お客さんが離れるのが怖い</li>
+      <li class="fade">一人で悩んで、結局何も変わらない日々が続いている</li>
+    </ul>
+    <p class="pain__close fade">
+      <strong>あなたは怠けているわけでも、能力がないわけでもありません。</strong><br>
+      ただ、一緒に考えてくれる相手がいなかっただけです。
+    </p>
+  </div>
+</section>
+
+<!-- SOLUTION ────────────────────────────────────────────────────── -->
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">02</span>
+      <h2 class="sec__title split">
+        <span class="line">個人飲食店のための集客・繁盛店講座は、</span>
+        <span class="line"><span class="hl-accent">戦略 × AI</span> の二人体制で伴走する講座です。</span>
+      </h2>
+    </div>
+    <p class="solution__lead fade">
+      「予約の取れない繁盛店」を経営する現役の女将と、<br>
+      最新のAIを飲食店経営に実装する生成AIコンサルタントが、
+    </p>
+    <p class="solution__body fade">
+      あなたのお店に合わせて、<strong>月2回の個別コンサルと月2回の勉強会</strong>で、<br>
+      集客と売上が回る仕組みを一緒に作っていきます。
+    </p>
+    <p class="solution__close fade">
+      頑張り方を変えれば、お店は変わります。<br>
+      「気づけば予約でいっぱいの店」に変わっていきます。
+    </p>
+  </div>
+</section>
+
+<!-- OUTCOMES ────────────────────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">03</span>
+      <h2 class="sec__title split">
+        <span class="line">この講座で手に入る</span>
+        <span class="line">5つの成果</span>
+      </h2>
+    </div>
+    <div class="outcomes__grid">
+      <div class="fade">
+        <div class="outcome__no">01</div>
+        <h3 class="outcome__title">予約が入る集客導線</h3>
+        <p class="outcome__body">SNS、LINE公式、MEOがバラバラに動いている状態から、予約までつながる「一本の線」を設計します。</p>
+      </div>
+      <div class="fade">
+        <div class="outcome__no">02</div>
+        <h3 class="outcome__title">忙しくても回る発信の仕組み</h3>
+        <p class="outcome__body">毎日ネタに悩みながら投稿するのではなく、仕込みの合間にAIで下書きが作れる発信フローを作ります。</p>
+      </div>
+      <div class="fade">
+        <div class="outcome__no">03</div>
+        <h3 class="outcome__title">飲食店経営に使えるAI活用ノウハウ</h3>
+        <p class="outcome__body">ChatGPT、Gemini、Claude、画像生成、動画生成。<strong>「飲食店で本当に使えるツール」だけを厳選</strong>して実装します。</p>
+      </div>
+      <div class="fade">
+        <div class="outcome__no">04</div>
+        <h3 class="outcome__title">利益が残るメニュー・価格設計</h3>
+        <p class="outcome__body">売上だけでなく、利益が残る構造に変える。値下げではなく、<strong>価値で選ばれる店</strong>にします。</p>
+      </div>
+      <div class="fade">
+        <div class="outcome__no">05</div>
+        <h3 class="outcome__title">経営者としての判断軸</h3>
+        <p class="outcome__body">迷ったときに何を基準に決めるか。「頑張り続ける経営」から<strong>「仕組みで回る経営」</strong>へ移行します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR SPLIT ────────────────────────────────────────────── -->
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">04</span>
+      <h2 class="sec__title split">
+        <span class="line">2人の講師の役割分担</span>
+      </h2>
+      <p class="sec__sub fade">それぞれの専門領域で、あなたの店を挟み撃ちにします。</p>
+    </div>
+  </div>
+  <div class="instr-wrap">
+    <div class="instr-split fade">
+      <!-- 小川陽子 -->
+      <div class="instr-col instr-col--yoko">
+        <p class="instr-col__tag">Strategy</p>
+        <div class="instr-col__avatar"><img src="images/yoko.png" alt="小川陽子"></div>
+        <h3 class="instr-col__name">小川陽子</h3>
+        <p class="instr-col__sub">繁盛店戦略の専門家</p>
+        <p class="instr-col__catch">
+          「なぜあの店は繁盛しているのか？」の答えを、<br>
+          あなたの店に落とし込む
+        </p>
+        <ul class="instr-col__list">
+          <li>あなたの店に合った集客・経営戦略のつくり方</li>
+          <li>リピーターが自然に増える仕組みづくり</li>
+          <li>「見たい！行きたい！」と思わせるリール動画のつくり方</li>
+          <li>繁盛店オーナーに共通するマインドセット</li>
+          <li>値上げの怖さを越えて、売上をアップさせる価格設計</li>
+        </ul>
+      </div>
+      <!-- Divider -->
+      <div class="instr-divider">
+        <span class="instr-divider__sym">×</span>
+      </div>
+      <!-- 伊東三紀 -->
+      <div class="instr-col instr-col--miki">
+        <p class="instr-col__tag">AI Implementation</p>
+        <div class="instr-col__avatar"><img src="images/miki.jpg" alt="伊東三紀"></div>
+        <h3 class="instr-col__name">伊東三紀</h3>
+        <p class="instr-col__sub">AI実装の専門家</p>
+        <p class="instr-col__catch">
+          「AIって難しそう」を<br>
+          「こんなに便利だったのか！」に変える
+        </p>
+        <ul class="instr-col__list">
+          <li>ChatGPTなどの生成AIを集客・経営に活かす具体的な方法</li>
+          <li>SNS投稿・計数管理をAIで時短する技</li>
+          <li>SNS × AI の掛け合わせで反応率を上げる実践テクニック</li>
+          <li>飲食店経営に本当に使えるツールだけを厳選して解説</li>
+          <li>「AIは苦手」な方にもわかるステップバイステップの解説</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIDE THE COURSE ───────────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">05</span>
+      <h2 class="sec__title split">
+        <span class="line">講座の中身</span>
+      </h2>
+      <p class="sec__sub fade">動画教材 ＋ 勉強会（月2回）＋ 個別コンサル（月2回）の3本柱で学びます。</p>
+    </div>
+    <div class="inside__grid">
+      <div class="fade">
+        <h3 class="inside__block-title">動画教材｜自分のペースでカリキュラムを学ぶ</h3>
+        <p class="inside__block-body">
+          月ごとのカリキュラムに合わせて、自分のペースで学習・課題に取り組んでいただきます。<br>
+          課題を提出することで、実践力が身に付きます。
+        </p>
+      </div>
+      <div class="fade">
+        <h3 class="inside__block-title">個別コンサル｜あなたのお店専用の打ち手を作る</h3>
+        <p class="inside__block-body">
+          月2回、Zoomで講師と1対1。<br>
+          小川陽子（戦略）と伊東三紀（AI実装）が、それぞれ月1回ずつ担当します。<br>
+          あなたのお店の状況に合わせて、その月にやるべきことを一緒に決めて、<br>
+          実装まで伴走します。
+        </p>
+      </div>
+      <div class="fade">
+        <h3 class="inside__block-title">勉強会｜繁盛店経営の「型」を体系的に学ぶ</h3>
+        <p class="inside__block-body">
+          月2回、メンバー全員参加のZoom勉強会。<br>
+          個別コンサルが「うちの店での実装」だとすれば、<br>
+          勉強会は「繁盛店経営の原則・型・思考」を学ぶ場です。<br>
+          <strong>アーカイブで後から視聴できます。</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM ──────────────────────────────────────────────────── -->
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">06</span>
+      <h2 class="sec__title split">
+        <span class="line">カリキュラム概要</span>
+      </h2>
+    </div>
+
+    <!-- Phase 1 -->
+    <div class="curriculum__phase">
+      <div class="curriculum__phase-head fade">
+        <span class="curriculum__phase-num">1—3</span>
+        <h3 class="curriculum__phase-title">ヶ月目：集客の土台を作る</h3>
+      </div>
+      <div class="curriculum__months">
+        <div class="fade">
+          <p class="curriculum__month-no">Month 01</p>
+          <p class="curriculum__month-title">Instagram基礎構築・AI基礎・MEO</p>
+          <p class="curriculum__month-body">ビジネスの核の言語化／プロフィール構築／リール制作／ストーリーズ・ハイライト／ChatGPT・Gemini・Claude基本操作／MEO最適化・口コミ仕組み化</p>
+        </div>
+        <div class="fade">
+          <p class="curriculum__month-no">Month 02</p>
+          <p class="curriculum__month-title">LINE公式構築</p>
+          <p class="curriculum__month-body">LINE公式開設／友だち追加特典クーポン／メッセージ配信／リッチメニュー</p>
+        </div>
+        <div class="fade">
+          <p class="curriculum__month-no">Month 03</p>
+          <p class="curriculum__month-title">Canva・GPTs・Threads・Instagram広告</p>
+          <p class="curriculum__month-body">Canvaマスター／チラシ制作／私だけの「集客AI」GPTs／Threadsで地域集客／Instagram広告運用</p>
+        </div>
+      </div>
+      <div class="curriculum__study fade">
+        <p class="curriculum__study-lbl">Study — 勉強会テーマ</p>
+        <ul class="curriculum__study-list">
+          <li>第1章：店舗集客の大原則『4つの戦略』</li>
+          <li>第2章：勝ち続ける店舗経営者だけが知っている「集客の型」</li>
+          <li>第3章：集客で苦戦する理由〜大半が「店主」に原因あり</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="curriculum__phase">
+      <div class="curriculum__phase-head fade">
+        <span class="curriculum__phase-num">4—6</span>
+        <h3 class="curriculum__phase-title">ヶ月目：売上を伸ばし、利益が残る構造へ</h3>
+      </div>
+      <div class="curriculum__months">
+        <div class="fade">
+          <p class="curriculum__month-no">Month 04</p>
+          <p class="curriculum__month-title">競合分析・販売促進・計数管理</p>
+          <p class="curriculum__month-body">地域競合分析／施策実施／仕入・原価の見える化／数字モニタリングの仕組み化</p>
+        </div>
+        <div class="fade">
+          <p class="curriculum__month-no">Month 05</p>
+          <p class="curriculum__month-title">Claude Code・Manus（AI高度活用）</p>
+          <p class="curriculum__month-body">Claude Codeでの自動化／Manusの店舗業務への組み込み</p>
+        </div>
+        <div class="fade">
+          <p class="curriculum__month-no">Month 06</p>
+          <p class="curriculum__month-title">統合演習・卒業</p>
+          <p class="curriculum__month-body">全ツール × 経営数字での総振り返り／7ヶ月目以降の自走設計</p>
+        </div>
+      </div>
+      <div class="curriculum__study fade">
+        <p class="curriculum__study-lbl">Study — 勉強会テーマ</p>
+        <ul class="curriculum__study-list">
+          <li>第4章：集客の入口を作る〜お客様が欲しいのは「モノ」ではない</li>
+          <li>第5章：知ったかぶりはやめよう「強烈な差別化」</li>
+          <li>第6章：エンゲージメント爆上げ！見込み客を太客へと変える魔法</li>
+        </ul>
+      </div>
+      <p class="curriculum__note fade">
+        ※ 1年プランでは、さらに第7〜12章（売上アップの要素／教育・ブランディング／集客チャネル拡大／儲ける構造）まで学べます。詳細は個別相談でご案内します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE TABLE ───────────────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">07</span>
+      <h2 class="sec__title split">
+        <span class="line">サービス内容</span>
+      </h2>
+    </div>
+    <div class="fade">
+      <table class="service-table">
+        <tbody>
+          <tr>
+            <th>個別コンサル</th>
+            <td>月2回（陽子1回・ミキ1回 / Zoom 60分）</td>
+          </tr>
+          <tr>
+            <th>勉強会</th>
+            <td>月2回（メンバー全員参加 / Zoom 60分）</td>
+          </tr>
+          <tr>
+            <th>アーカイブ配信</th>
+            <td>勉強会の録画をいつでも視聴可能</td>
+          </tr>
+          <tr>
+            <th>LINE質問対応</th>
+            <td>講座期間中いつでも質問OK</td>
+          </tr>
+          <tr>
+            <th>オリエンテーション</th>
+            <td>2026年6月1日（月）10:00 開催</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="service-note">
+        忙しくても大丈夫。勉強会はアーカイブで後から視聴できます。<br>
+        個別コンサルはあなたの都合に合わせて日程調整します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR ───────────────────────────────────────────────── -->
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">08</span>
+      <h2 class="sec__title split">
+        <span class="line">こんな方に</span>
+        <span class="line">おすすめです</span>
+      </h2>
+    </div>
+    <div class="for-grid">
+      <div class="fade">
+        <h3 class="for-block__title for-block--yes">向いている方</h3>
+        <ul class="for-block__list for-block--yes">
+          <li>お客さんが減ってきて、このままでは不安</li>
+          <li>SNSを頑張っているのに結果が出ない</li>
+          <li>リール動画を作りたいけど、何から始めればいいかわからない</li>
+          <li>AIに興味はあるけど、一人では手が出せない</li>
+          <li>自分の店に合わせた戦略を一緒に考えてほしい</li>
+          <li>安定的な集客と売上が欲しい</li>
+          <li>自信を持って店を語れる自分になりたい</li>
+        </ul>
+      </div>
+      <div class="fade">
+        <h3 class="for-block__title for-block--no">向いていない方</h3>
+        <ul class="for-block__list for-block--no">
+          <li>学ぶだけで実践しない方</li>
+          <li>誰かにすべてやってもらいたい方</li>
+          <li>1ヶ月で成果が出ることを期待する方</li>
+        </ul>
+      </div>
+    </div>
+    <p class="for-close fade">
+      この講座は「伴走の場」です。<br>
+      あなたが自分の店を変える主役で、私たちはその隣で一緒に考える役です。<br>
+      <strong>本気で自分の店を変えたい方</strong>のご参加をお待ちしています。
+    </p>
+  </div>
+</section>
+
+<!-- INSTRUCTOR PROFILES ─────────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">09</span>
+      <h2 class="sec__title split">
+        <span class="line">講師紹介</span>
+      </h2>
+    </div>
+    <div class="profiles__grid">
+      <div class="profile profile--yoko fade">
+        <div class="profile__header">
+          <div class="profile__avatar">
+            <img src="images/yoko.png" alt="小川陽子">
+          </div>
+          <div>
+            <h3 class="profile__name">小川陽子</h3>
+            <p class="profile__title">店舗経営22年 繁盛店コーチ</p>
+          </div>
+        </div>
+        <p class="profile__body">
+          現役の繁盛店（予約が取れない店）の女将。<br>
+          自らの経営経験をもとに、それぞれの店舗に合わせた戦略で<br>
+          多くの飲食店を繁盛へ導いてきた実績を持つ。<br>
+          経営者のマインドづくり・コーチング、そしてお客様を惹きつける<br>
+          リール動画作成が得意。
+        </p>
+      </div>
+      <div class="profile profile--miki fade">
+        <div class="profile__header">
+          <div class="profile__avatar">
+            <img src="images/miki.jpg" alt="伊東三紀">
+          </div>
+          <div>
+            <h3 class="profile__name">伊東三紀</h3>
+            <p class="profile__title">生成AIコンサルタント</p>
+          </div>
+        </div>
+        <p class="profile__body">
+          最新のAIを店舗経営でどう活かすかを自ら実践し、<br>
+          飲食店オーナーに伝授している。<br>
+          飲食店経営に必須のツール活用や<br>
+          SNS × AIの掛け合わせ戦略が専門。<br>
+          市のDXセミナー講師も務める。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW ────────────────────────────────────────────────────────── -->
+<section class="sec sec--alt">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">10</span>
+      <h2 class="sec__title split">
+        <span class="line">お申し込みまでの流れ</span>
+      </h2>
+    </div>
+    <div class="flow">
+      <div class="flow-step fade">
+        <div class="flow-step__num">1</div>
+        <div>
+          <h3 class="flow-step__title">このサイトの下のボタンから個別相談を予約</h3>
+          <p class="flow-step__desc">個別相談（45〜60分・オンライン）をご予約ください。</p>
+        </div>
+      </div>
+      <div class="flow-step fade">
+        <div class="flow-step__num">2</div>
+        <div>
+          <h3 class="flow-step__title">個別相談でお店の課題を診断</h3>
+          <p class="flow-step__desc">現在の状況をヒアリングし、あなたの店に合った打ち手を一緒に整理します。</p>
+        </div>
+      </div>
+      <div class="flow-step fade">
+        <div class="flow-step__num">3</div>
+        <div>
+          <h3 class="flow-step__title">講座のご案内</h3>
+          <p class="flow-step__desc">詳細・料金は個別相談でご説明します。合うかどうかも、その場でお話しできます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ ─────────────────────────────────────────────────────────── -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">11</span>
+      <h2 class="sec__title split">
+        <span class="line">よくあるご質問</span>
+      </h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item fade">
+        <p class="faq-item__q">パソコンが苦手ですが大丈夫ですか？</p>
+        <p class="faq-item__a">AIツールの活用にはパソコンが必要ですが、ゼロから丁寧に解説しますのでご安心ください。個別コンサルでつまずきポイントを一緒に解消します。</p>
+      </div>
+      <div class="faq-item fade">
+        <p class="faq-item__q">勉強会に参加できない日があっても大丈夫ですか？</p>
+        <p class="faq-item__a">はい。勉強会はアーカイブ配信がありますので、お好きな時間にご視聴いただけます。</p>
+      </div>
+      <div class="faq-item fade">
+        <p class="faq-item__q">個別コンサルの日程はどう決めますか？</p>
+        <p class="faq-item__a">講師と直接調整します。営業時間の合間や休業日など、あなたのご都合に合わせます。</p>
+      </div>
+      <div class="faq-item fade">
+        <p class="faq-item__q">飲食店以外でも参加できますか？</p>
+        <p class="faq-item__a">参加できますが、カリキュラムは個人飲食店オーナーの方を対象とした講座です。</p>
+      </div>
+      <div class="faq-item fade">
+        <p class="faq-item__q">料金はどのくらいですか？</p>
+        <p class="faq-item__a">ご予算やゴールに合わせて複数のコースをご用意しています。詳細は個別相談で、あなたの状況をお伺いした上でご案内します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING LETTER ──────────────────────────────────────────────── -->
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec__head">
+      <span class="sec__no fade">12</span>
+      <h2 class="sec__title split">
+        <span class="line">最後に</span>
+      </h2>
+    </div>
+    <div class="closing fade">
+      <div class="closing__body">
+        <p>飲食店の経営は孤独です。</p>
+        <p>
+          毎日、一人で仕込みをして、一人で悩んで、一人で決断する。<br>
+          誰にも相談できないまま、不安な夜を過ごしていませんか？
+        </p>
+        <p>この講座は、<strong>あなたの店を一緒に考える場所</strong>です。</p>
+        <p>
+          「知らなかった」を「知っている」に変えるだけで、<br>
+          あなたのお店の景色は変わります。
+        </p>
+        <p>
+          戦略とAI、2人の講師と一緒に。<br>
+          あなたの店を、繁盛店に変えていきましょう。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA DARK ────────────────────────────────────────────────────── -->
+<section class="cta-dark" id="cta">
+  <div class="wrap--read">
+    <span class="cta-dark__eyebrow fade">Consultation</span>
+    <h2 class="cta-dark__title split">
+      <span class="line">まずは、あなたのお店の</span>
+      <span class="line">課題を聞かせてください。</span>
+    </h2>
+    <p class="cta-dark__lead fade">
+      個別相談（45〜60分 / オンライン）で、現在の状況をヒアリングし、<br>
+      あなたの店に合った打ち手を一緒に整理します。<br>
+      講座が合うかどうかも、その場でお話しできます。
+    </p>
+    <div class="cta-dark__btn-wrap fade">
+      <a href="#" class="btn-primary">
+        個別相談を予約する <span class="arr">→</span>
+      </a>
+    </div>
+    <hr class="cta-dark__rule">
+    <p class="cta-dark__sub-title fade" id="line">「いきなり個別相談はちょっと…」という方へ</p>
+    <p class="cta-dark__sub-body fade">
+      まずはLINE登録から。<br>
+      プレゼント「AIで作る飲食店リール台本5選＋プロンプト集」をお送りします。<br>
+      無料勉強会のご案内もLINEから配信します。
+    </p>
+    <a href="#" class="btn-line fade">
+      LINEに登録してプレゼントを受け取る →
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER ──────────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer__inner">
+    <span class="footer__name">個人飲食店のための集客・繁盛店講座</span>
+    <span class="footer__copy">© 2026 小川陽子 × 伊東三紀</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      if (el.classList.contains('split')) {
+        el.querySelectorAll('.line').forEach((ln, i) => {
+          ln.style.transitionDelay = (i * 0.09) + 's';
+        });
+      }
+      el.classList.add('in');
+      io.unobserve(el);
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+
+  document.querySelectorAll('.split, .fade, .img-rise').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
